@@ -22,3 +22,18 @@ document.querySelectorAll(".guide-toc a[href^='#']").forEach((link) => {
     setTimeout(realign, 900);
   });
 });
+
+// Analytics (Umami): count clicks on store and download links. The event name says
+// where the link goes; "page" says which page it was clicked on.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest?.("a[href]");
+  if (!link || !window.umami) return;
+  const href = link.href;
+  let name = null;
+  if (href.includes("play.google.com")) name = "play-store";
+  else if (href.includes("apps.apple.com")) name = "app-store";
+  else if (href.includes("blender-device-camera-plugin")) name = "download-blender";
+  else if (href.includes("mobu-device-camera-plugin")) name = "download-motionbuilder";
+  else if (href.includes("github.com") && href.includes("/releases")) name = "download-github";
+  if (name) window.umami.track(name, { page: window.location.pathname });
+});
