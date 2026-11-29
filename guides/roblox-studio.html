@@ -12,7 +12,7 @@
     <meta property="og:url" content="https://techstory.org.uk/guides/roblox-studio.html">
     <link rel="icon" href="../assets/favicon.svg?v=3" type="image/svg+xml">
     <link rel="stylesheet" href="../styles.css?v=20261121-1">
-    <link rel="stylesheet" href="../camera-motion-studio-guides.css?v=20261109-1">
+    <link rel="stylesheet" href="../camera-motion-studio-guides.css?v=20261129-1">
     <script defer src="https://cloud.umami.is/script.js" data-website-id="ec5e2d08-628c-432d-8cef-2c6aece4af92"></script>
   </head>
   <body>
@@ -37,13 +37,26 @@
       </section>
 
       <div class="guide-layout">
-        <aside class="guide-toc" aria-label="On this page"><strong>On this page</strong><a href="#choose">Live or saved</a><a href="#install">Install the plugin</a><a href="#phone">Set up the phone</a><a href="#studio">Track in Studio</a><a href="#lens">Lens and scale</a><a href="#markers">Scene markers beta</a><a href="#reference">Reference cameras</a><a href="#paths">Import Camera Paths</a><a href="#cues">Set up a cue</a><a href="#game-flow">Game events</a><a href="#legacy">Existing imports</a><a href="#viewfinder">Return viewfinder</a><a href="#checks">Connection checks</a><a href="#support">Support</a></aside>
+        <aside class="guide-toc" aria-label="On this page"><strong>On this page</strong><a href="#choose">Live or saved</a><a href="#cutscene-demo">Cutscene demo</a><a href="#install">Install the plugin</a><a href="#phone">Set up the phone</a><a href="#studio">Track in Studio</a><a href="#lens">Lens and scale</a><a href="#markers">Scene markers beta</a><a href="#reference">Reference cameras</a><a href="#paths">Import Camera Paths</a><a href="#cues">Set up a cue</a><a href="#game-flow">Game events</a><a href="#legacy">Existing imports</a><a href="#viewfinder">Return viewfinder</a><a href="#checks">Connection checks</a><a href="#support">Support</a></aside>
         <article class="guide-article">
           <section id="choose">
             <h2>Choose a workflow</h2>
             <p><strong>Live tracking</strong> drives the Studio edit viewport or local player camera in Play. The phone hosts the WebSocket server; the Studio plugin connects to it. Live tracking is Studio-only.</p>
             <p><strong>Camera Paths</strong> stores imported takes in the place and connects them to game events with named <strong>cues</strong>. Saved playback is designed to run without the phone or Studio plugin.</p>
             <p>Roblox Json export requires Pro. Lite live pose sessions last up to five minutes at up to 30 Hz; Pro supports up to 60 Hz. Local phone recording is independent of the pose-stream session limit.</p>
+          </section>
+          <section id="cutscene-demo">
+            <h2>Spooky Cutscene Demo</h2>
+            <p>This short Roblox experience shows how a game event can trigger a cutscene. The camera moves were recorded on a phone with Camera Motion Studio, then imported into Roblox Studio with the Camera Motion Link plugin.</p>
+            <figure class="guide-figure">
+              <iframe class="guide-video" src="https://www.youtube-nocookie.com/embed/ERLzymSixpI"
+                width="560" height="315" title="Spooky Cutscene Demo in Roblox Studio"
+                loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+              <figcaption><a href="https://www.youtube.com/watch?v=ERLzymSixpI">Watch on YouTube</a></figcaption>
+            </figure>
+            <div class="hero-actions"><a class="button primary" href="https://drive.google.com/file/d/1Tw3apqHF4Dk0iyLyb4k43Z4ED2V6xIm_/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download the Roblox Studio place</a></div>
+            <p>Download the place file from Google Drive, open it in Roblox Studio, then press <strong>Play</strong> to try the demo.</p>
+            <p><a class="guide-all-link" href="#paths">Build your own cutscene</a></p>
           </section>
           <section id="install">
             <h2>Install the Studio plugin</h2>
