@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Connect Camera Motion Studio to Unreal Engine | Tech Story</title>
-    <meta name="description" content="Drive a Cine Camera from your phone with Unreal Live Link FreeD, then explore beta Sequencer controls, scene markers, and a return viewfinder.">
+    <meta name="description" content="Set up Camera Motion Link for Unreal Engine 5. Drive a Cine Camera with Live Link FreeD, control Sequencer from your phone, and send scene markers back to the app.">
     <link rel="canonical" href="https://techstory.org.uk/guides/unreal-engine.html">
     <meta property="og:title" content="Connect Camera Motion Studio to Unreal Engine | Tech Story">
-    <meta property="og:description" content="Drive a Cine Camera from your phone with Unreal Live Link FreeD, then explore beta Sequencer controls, scene markers, and a return viewfinder.">
+    <meta property="og:description" content="Set up Camera Motion Link for Unreal Engine 5. Drive a Cine Camera with Live Link FreeD, control Sequencer from your phone, and send scene markers back to the app.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://techstory.org.uk/guides/unreal-engine.html">
     <link rel="icon" href="../assets/favicon.svg?v=3" type="image/svg+xml">
@@ -27,54 +27,94 @@
         <nav class="guide-breadcrumbs" aria-label="Breadcrumb"><a href="../camera-motion-studio.html">Camera Motion Studio</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>Unreal Engine</span></nav>
         <p class="eyebrow">Unreal Engine guide</p>
         <h1>Drive a Cine Camera from your phone</h1>
-        <p class="guide-dek">Unreal's built-in Live Link FreeD source receives camera movement and lens data without a custom camera plugin. An optional beta editor plugin adds rig setup, phone control of Sequencer and Take Recorder, and scene markers that return to the phone.</p>
-        <div class="guide-meta"><span>Live Link FreeD</span><span>Cine Camera</span><span>Optional editor plugin beta</span></div>
+        <p class="guide-dek">Track a Cine Camera live with Camera Motion Studio. Use the Camera Motion Link editor panel to create the rig, control Sequencer and Take Recorder from the phone, and send scene markers back for focus and aim.</p>
+        <a class="guide-download" href="https://github.com/TechStory-Ltd/unreal-engine-5-camera-plugin" target="_blank" rel="noopener noreferrer">
+          <span class="guide-icon tone-violet" aria-hidden="true"><img src="../assets/guides/icons/unrealengine.svg" alt=""></span>
+          <span class="guide-download-text"><strong>Camera Motion Link for Unreal Engine 5</strong><span>Editor plugin &middot; MIT licence</span></span>
+          <span class="guide-download-cta">View on GitHub &rarr;</span>
+        </a>
+        <div class="guide-meta"><span>Unreal Engine 5</span><span>Live Link FreeD</span><span>OSC commands</span><span>Scene markers</span></div>
       </section>
 
       <div class="guide-layout">
-        <aside class="guide-toc" aria-label="On this page"><strong>On this page</strong><a href="#paths">Choose a setup</a><a href="#phone">Set up the phone</a><a href="#freed">Connect Live Link</a><a href="#lens">Align lens data</a><a href="#plugin">Editor plugin beta</a><a href="#buttons">Phone buttons</a><a href="#markers">Scene markers</a><a href="#viewfinder">Return viewfinder</a><a href="#checks">Connection checks</a><a href="#support">Support</a></aside>
+        <aside class="guide-toc" aria-label="On this page"><strong>On this page</strong><a href="#paths">Before you start</a><a href="#plugin">Install the plugin</a><a href="#phone">Set up the phone</a><a href="#freed">Connect Live Link</a><a href="#lens">Align lens data</a><a href="#buttons">Record and control Sequencer</a><a href="#markers">Scene markers</a><a href="#viewfinder">Return viewfinder</a><a href="#checks">Connection checks</a><a href="#support">Support</a></aside>
         <article class="guide-article">
           <section id="paths">
-            <h2>Choose your setup</h2>
-            <p><strong>Camera only:</strong> use Unreal's built-in Live Link, Live Link Camera, and Live Link FreeD plugins. FreeD carries position, rotation, zoom, focus, and iris from the phone to a Cine Camera. The camera stream and markers are available in Lite, limited to five minutes per session at up to 30 Hz.</p>
-            <p><strong>Editor workflow beta:</strong> the optional content-only <strong>Camera Motion Studio Link</strong> plugin adds a LiveTracker menu, an automatic FreeD source, a ready-to-bind camera rig, OSC transport commands, and actor markers. It is editor-only; a packaged game needs its own Blueprint integration.</p>
-            <div class="guide-note warning"><strong>Beta availability</strong><p>There is no public plugin download linked from this guide. <a href="mailto:contact@techstory.org.uk?subject=Unreal%20Camera%20Motion%20Studio%20Link%20beta">Contact Tech Story to request the Unreal editor plugin beta</a>. You can set up the camera with built-in FreeD without it.</p></div>
+            <h2>Before you start</h2>
+            <p>Use the Unreal Engine 5 Editor and the Android version of Camera Motion Studio on the same local network. Camera Motion Link is a content-only editor plugin. It adds a dockable panel and requires no C++ build.</p>
+            <p>For camera tracking and lens data alone, you can use <a href="#freed">Unreal's built-in Live Link FreeD workflow</a>. Install Camera Motion Link to create the rig from the editor panel, receive OSC commands, and send scene markers to the phone.</p>
+          </section>
+          <section id="plugin">
+            <h2>Install Camera Motion Link</h2>
+            <ol>
+              <li>Open the <a href="https://github.com/TechStory-Ltd/unreal-engine-5-camera-plugin" target="_blank" rel="noopener noreferrer">Camera Motion Link repository on GitHub</a>, choose <strong>Code &gt; Download ZIP</strong>, and extract it.</li>
+              <li>Copy the <code>CameraMotionLink</code> folder to your Unreal project's <code>Plugins</code> folder. The descriptor should be at <code>Plugins/CameraMotionLink/CameraMotionLink.uplugin</code>.</li>
+              <li>Restart the editor and check that <strong>Camera Motion Link</strong> is enabled under <strong>Edit &gt; Plugins</strong>. Unreal loads its declared Python and Live Link dependencies.</li>
+            </ol>
+            <figure class="guide-figure">
+              <a href="../assets/guides/unreal-plugins.png" target="_blank" rel="noopener noreferrer"><img src="../assets/guides/unreal-plugins.png" alt="Camera Motion Link enabled in the Unreal Editor Plugins browser" width="1180" height="329" loading="lazy"></a>
+              <figcaption>Camera Motion Link in the Unreal Plugins browser.</figcaption>
+            </figure>
+            <p>Open a level and choose <strong>Window &gt; Camera Motion Link</strong>. The panel has <strong>Setup</strong>, <strong>Markers</strong>, and <strong>Settings</strong> tabs.</p>
+            <figure class="guide-figure guide-figure-phone">
+              <a href="../assets/guides/unreal-main-menu.png" target="_blank" rel="noopener noreferrer"><img src="../assets/guides/unreal-main-menu.png" alt="Camera Motion Link highlighted in the Unreal Editor Window menu" width="565" height="978" loading="lazy"></a>
+              <figcaption>Open the dockable panel from the Window menu.</figcaption>
+            </figure>
           </section>
           <section id="phone">
             <h2>Set up the phone</h2>
-            <p>New to the app? The <a href="app.html">app guide</a> explains each mode and setting mentioned below.</p>
-            <p>In Camera Motion Studio's setup wizard, choose <strong>Unreal Engine</strong> and enter the Unreal workstation's local IP address and FreeD UDP port (usually <code>40000</code>). The wizard selects FreeD and enables the available UE, OBS, and NDI return-viewfinder modes.</p>
-            <p>Check <strong>Settings &gt; Stream</strong>: Protocol <strong>FreeD</strong>, Target IP = the workstation, Port = the FreeD source's port, Camera ID <strong>1</strong>, and Unicast. Keep <strong>Default</strong> axis mapping and <strong>Space scale 1</strong>. FreeD already converts metres to its wire units; another space scale makes the camera travel too far or too little.</p>
-            <figure class="guide-figure guide-figure-phone"><a href="../assets/guides/05_connecting_to_receiver.png" target="_blank" rel="noopener noreferrer" aria-label="Open screenshot at full size"><img src="../assets/guides/05_connecting_to_receiver.png" alt="Earlier Camera Motion Studio stream settings showing a receiver address and port" loading="lazy"></a><figcaption>Match the phone's destination to the Unreal computer and FreeD source. This capture is from an earlier app build.</figcaption></figure>
+            <p>In the Camera Motion Studio setup wizard, choose <strong>Unreal Engine</strong>. Enter the Unreal workstation's local network address and FreeD port. In the editor panel, <strong>Setup &gt; Copy Values</strong> copies the connection details for reference.</p>
+            <ul>
+              <li><strong>Protocol and destination.</strong> Under <strong>Settings &gt; Stream</strong>, select <strong>FreeD</strong> and <strong>Unicast</strong>. Set <strong>Target IP</strong> to the workstation's local address.</li>
+              <li><strong>Port and Camera ID.</strong> Match the FreeD source's UDP port and the rig's Camera ID. The defaults are <code>40000</code> and <code>1</code>.</li>
+              <li><strong>Axes and scale.</strong> Start with <strong>Default</strong> axis mapping and <strong>Space scale 1</strong>.</li>
+            </ul>
+            <p>See the <a href="app.html">Camera Motion Studio app guide</a> for tracking modes and phone controls.</p>
           </section>
           <section id="freed">
             <h2>Connect Live Link FreeD</h2>
-            <ol><li>In Unreal, enable <strong>Live Link</strong>, <strong>Live Link Camera</strong>, and <strong>Live Link FreeD</strong> under <strong>Edit &gt; Plugins</strong>, then restart if requested.</li><li>Open <strong>Window &gt; Live Link</strong> and add a <strong>LiveLinkFreeD Source</strong>. Listen on <code>0.0.0.0</code> at the phone's Target Port. Allow Unreal through the workstation firewall for that UDP port.</li><li>Add a <strong>Cine Camera Actor</strong> and a <strong>Live Link Controller</strong> component. Set its Subject Representation to the FreeD subject, usually <strong>Camera 1</strong>.</li><li>Start tracking and streaming on the phone. Move it to check the camera response, then use <strong>Zero pose</strong> to align the starting heading. If Scout is enabled, Zero keeps its placement; use <strong>Fly home</strong> to return the fly/look offset to its base.</li></ol>
-            <p>The stream contains the final camera movement after the app's Scout / Fly offset, rigs, effects, and aim controls. Unreal receives the camera you operated, not just raw sensor values. Verify right, forward, up, and the rotation axes separately before recording a shot.</p>
+            <ol>
+              <li>Under <strong>Window &gt; Virtual Production &gt; Live Link</strong>, add a <strong>LiveLinkFreeD Source</strong>. Set its listen address to <code>0.0.0.0</code> and use the FreeD port configured on the phone and in Camera Motion Link. Allow Unreal to receive UDP on that port through the local network firewall.</li>
+              <li>In <strong>Camera Motion Link &gt; Setup</strong>, choose <strong>Create Camera Rig</strong>. This creates an origin and a Cine Camera with a Live Link controller for the configured Camera ID. Move and rotate the origin to place the start of the shot, then save the level.</li>
+              <li>Tap <strong>Start Stream</strong> on the phone. Check for the subject in the Live Link window, pilot the Cine Camera in the viewport, and move the phone to check the camera's response.</li>
+            </ol>
+            <figure class="guide-figure">
+              <a href="../assets/guides/unreal-setup.png" target="_blank" rel="noopener noreferrer"><img src="../assets/guides/unreal-setup.png" alt="Camera Motion Link Setup tab showing Live Link status, Create Camera Rig, the OSC listener and phone stream settings" width="1020" height="530" loading="lazy"></a>
+              <figcaption>The Setup tab shows the FreeD source, camera rig and OSC listener. This example uses FreeD port 4000. The default is 40000.</figcaption>
+            </figure>
+            <p>To restore the source when you open the project, save it from <strong>Live Link &gt; Presets</strong> and assign it under <strong>Project Settings &gt; Plugins &gt; Live Link &gt; Default Live Link Preset</strong>.</p>
+            <p><strong>Built-in FreeD setup.</strong> Enable <strong>Live Link</strong>, <strong>Live Link Camera</strong>, and <strong>Live Link FreeD</strong> under <strong>Edit &gt; Plugins</strong>. Add the FreeD source as above, then add a <strong>Live Link Controller</strong> component to a Cine Camera Actor and bind it to the FreeD subject, typically <strong>Camera 1</strong>.</p>
+            <p>Unreal receives the final camera movement from the app, including Scout / Fly offsets, rigs, effects, and aim. Verify translation and rotation before recording. Use <strong>Zero pose</strong> to align the starting pose and <strong>Fly home</strong> to return the fly/look offset to its base.</p>
           </section>
           <section id="lens">
             <h2>Align lens data</h2>
             <p>Calibrate zoom, focus, and iris in the phone's <strong>Settings &gt; Lens</strong> for physical focal length, focus distance, and f-stop values. Unreal's stock Live Link FreeD source normalizes incoming encoder numbers; it does not automatically treat a calibrated phone value as the final lens value.</p>
-            <ol><li>In the FreeD source's <strong>Source Settings</strong>, enable manual ranges for focal length and the user-defined iris channel, with <strong>Is Valid</strong> enabled. Configure focus separately below. Set their ranges to the app's calibrated physical range multiplied by <code>1000</code> (for example, 24-85 mm becomes 24000-85000). Set the iris field's mask to <code>0xFFFF</code>.</li><li>On the Live Link Camera Controller, use the camera range and match the Cine Camera's focal-length and f-stop limits to the app's physical ranges.</li><li>Check the resulting zoom and aperture on the camera. Focus uses a different stock mapping with a fixed far bound; use the focus setup below instead of assuming the calibrated near/far range reconstructs the distance.</li></ol>
+            <ol><li>In the FreeD source's <strong>Source Settings</strong>, enable manual ranges for focal length and the user-defined iris channel, with <strong>Is Valid</strong> enabled. Configure focus separately below. Set their ranges to the app's calibrated physical range multiplied by <code>1000</code> (for example, 24-85 mm becomes 24000-85000). Set the iris field's mask to <code>0xFFFF</code>.</li><li>In the Live Link Camera Controller's <strong>Camera Calibration</strong> settings, enable <strong>Use Camera Range</strong> and match the Cine Camera's focal-length and f-stop limits to the app's physical ranges. Camera Motion Link enables <strong>Use Camera Range</strong> when it creates the rig.</li><li>Check the resulting zoom and aperture on the camera. Focus uses a different stock mapping with a fixed far bound; use the focus setup below instead of assuming the calibrated near/far range reconstructs the distance.</li></ol>
             <p>For stock FreeD focus, calibrate focus on the phone and enable <strong>Remap to default UE Focus Range</strong> under Lens. Set <strong>UE near focus (m)</strong> to the Cine Camera's near bound (default <code>0.015</code>). Use the fixed focus encoder Min/Max shown by the app, normally <code>15</code> and <code>1000000</code>, with Is Valid and manual range enabled; do not subtract the near bound again in Unreal. The app applies an empirical correction. Verify displayed distance against a known scene target on your engine version. Custom lens setups can instead use a Lens File focus curve; do not combine recipes without checking the result.</p>
             <div class="guide-note"><strong>Iris and depth of field</strong><p>Iris travels in FreeD's 16-bit user-defined field. For visible depth of field, the Live Link source must recognise the aperture channel and the Unreal scene must have depth of field enabled.</p></div>
           </section>
-          <section id="plugin">
-            <h2>Optional editor plugin beta</h2>
-            <p>If you have the <strong>LiveTrackerLink</strong> beta folder, place it in the Unreal project's <code>Plugins</code> directory and reopen the project. The content-only plugin enables its Live Link and Python dependencies. In an open level, choose <strong>LiveTracker &gt; Set up camera rig in this level</strong>. It creates a <code>LiveTracker_Origin</code> and Cine Camera with a Live Link controller on <strong>Camera 1</strong>, and adds the FreeD source when the project opens.</p>
-            <p><strong>LiveTracker &gt; Status</strong> is designed to report the listening ports, last phone buttons, source, rig, and marker activity. The plugin stores port and phone settings in <code>Saved/LiveTracker/settings.json</code>; restart the link after changing them. Save the level yourself after creating the rig.</p>
-          </section>
           <section id="buttons">
-            <h2>Run Sequencer from the phone</h2>
-            <p>The phone's <strong>OSC buttons</strong> are a Pro feature. They use a separate UDP port (for example, <code>8000</code>) and work while the camera itself streams FreeD. Set the app's OSC port to the plugin's <code>osc_port</code>; allow that port through the workstation firewall.</p>
-            <p>The beta plugin handles play, stop, record, go to start or end, and step forward or back for Sequencer and Take Recorder. It ignores repeated copies of one press. Buttons can be used while the FreeD pose stream is stopped.</p>
+            <h2>Record a take and run Sequencer</h2>
+            <p>The phone's <strong>OSC buttons</strong> are a Pro feature. Under <strong>Camera Motion Link &gt; Settings</strong>, set the <strong>OSC command port</strong> (default <code>8000</code>) and match it in the app. Check the listener under <strong>Setup</strong>. The OSC listener works independently of the FreeD pose stream.</p>
+            <p>Open a Level Sequence to use <strong>play</strong>, <strong>stop</strong>, <strong>go to start/end</strong>, or <strong>step forward/back</strong>. To record the tracked camera, enable Unreal's <strong>Take Recorder</strong> plugin, add the Cine Camera as a recording source, then send <strong>record</strong>. Send <strong>stop</strong> to end the take.</p>
+            <figure class="guide-figure">
+              <a href="../assets/guides/unreal-settings.png" target="_blank" rel="noopener noreferrer"><img src="../assets/guides/unreal-settings.png" alt="Camera Motion Link Settings tab showing FreeD port, Camera ID, OSC command port and marker destination" width="1016" height="562" loading="lazy"></a>
+              <figcaption>Set the OSC port and marker destination in Settings. Open Diagnostics to check incoming commands.</figcaption>
+            </figure>
           </section>
           <section id="markers">
             <h2>Send scene markers to the phone</h2>
-            <p>The beta plugin can tag up to 16 actors and send their shapes and positions back to the phone's read-only <strong>Live scene</strong>. This gives the operator points to aim at and hold focus on. Marker positions are relative to <code>LiveTracker_Origin</code>; place it where phone tracking began.</p>
-            <ol><li>On the phone, enable <strong>Settings &gt; Stream &gt; Scene link &gt; Accept a marker link</strong>.</li><li>In the plugin settings, set <code>phone_ip</code> to the phone's address. The default marker link port is <code>4001</code>.</li><li>In Unreal, select actors and choose <strong>LiveTracker &gt; Markers &gt; Add selected actors</strong>. Approve the connection on the phone. Use the phone's Scene tab to confirm the Live scene appears.</li></ol>
-            <p>Actors can hold <strong>Focus</strong>, <strong>Aim</strong>, and <strong>Ref</strong> together, using separate <code>TrackerRole</code> tags or a list such as <code>TrackerRole:Focus,Ref</code>. Role menu items toggle that role while retaining the others; each role still belongs to one actor. Ref follows position, or position plus heading, according to the plugin setting. FreeD continues to carry the final world camera from the phone; it does not perform receiver-local reconstruction.</p>
-            <div class="guide-note warning"><strong>Test marker placement before a shoot</strong><p>Keep the phone on Default axis mapping. With FreeD, Unreal receives no marker-link acknowledgement, so check status on the phone.</p></div>
+            <ol>
+              <li>On the phone, enable <strong>Settings &gt; Stream &gt; Scene link &gt; Accept a marker link</strong>.</li>
+              <li>In <strong>Camera Motion Link &gt; Settings</strong>, enter the phone's current IP address and marker link port (default <code>4001</code>), then click <strong>Apply Settings</strong>.</li>
+              <li>Select actors in the viewport or Outliner and choose <strong>Markers &gt; Add Selected Actors</strong>. Tap <strong>Allow</strong> on the phone and open its <strong>Scene</strong> tab.</li>
+            </ol>
+            <figure class="guide-figure">
+              <a href="../assets/guides/unreal-markers.png" target="_blank" rel="noopener noreferrer"><img src="../assets/guides/unreal-markers.png" alt="Camera Motion Link Markers tab with a selected actor, shape, size, colour, anchor and role controls" width="1018" height="501" loading="lazy"></a>
+              <figcaption>Edit actor markers and their roles in the Markers tab.</figcaption>
+            </figure>
+            <p>Select a marker to set its shape, colour, anchor, or size. Leave the size fields blank to use actor bounds. Assign <strong>Focus</strong> to hold focus, <strong>Aim</strong> to turn toward a target, or <strong>Reference</strong> to move the camera with an actor. Each role can be assigned to one actor, and one actor can hold several roles. <strong>Send Roles to Phone</strong> reapplies the assignments from Unreal.</p>
+            <p>You can send up to 16 markers. Marker positions are relative to the rig's <code>LiveTracker_Origin</code>. Save the level to keep marker edits, and check placement on the phone before recording.</p>
           </section>
           <section id="viewfinder">
             <h2>See Unreal's picture on the phone</h2>
@@ -84,14 +124,21 @@
           </section>
           <section id="checks">
             <h2>Connection checks</h2>
-            <ul><li>No Live Link subject: check the phone's Target IP, matching FreeD port, active stream, shared network, and Unreal firewall permission.</li><li>Camera travel is too large or small: restore app Space scale <strong>1</strong> and Default axis mapping.</li><li>Lens response differs from the phone: align Live Link FreeD encoder ranges and the Cine Camera's lens limits; check the app's UE focus remap and matching fixed source range, or your Lens File curve.</li><li>Buttons do nothing: confirm Pro, the phone's OSC port, the plugin's <code>osc_port</code>, firewall permission, and that the editor link is running.</li><li>Markers do not appear: check the phone's scene-link switch, <code>phone_ip</code>, port <code>4001</code>, the Allow prompt, and the phone's Scene tab.</li></ul>
+            <ul>
+              <li><strong>No Live Link subject.</strong> Check that the phone is streaming, that both devices share a network, and that the app's Target IP and FreeD port match the workstation and Live Link source. Check the UDP firewall rule.</li>
+              <li><strong>Subject appears but the camera does not move.</strong> Match the Camera ID in the app and plugin and choose <strong>Bind Camera Rig</strong> if the existing rig needs to use the new subject.</li>
+              <li><strong>Camera travel is too large or small.</strong> Restore <strong>Space scale 1</strong> and <strong>Default</strong> axis mapping.</li>
+              <li><strong>Lens response differs from the phone.</strong> Check source encoder ranges, Cine Camera lens limits, and the UE focus remap or your Lens File curve.</li>
+              <li><strong>Phone buttons do nothing.</strong> Check Pro access, the app's Camera ID, matching OSC ports, and the listener under <strong>Setup</strong>. Open <strong>Settings &gt; Diagnostics</strong> to check for incoming commands.</li>
+              <li><strong>Markers do not appear.</strong> Check the phone's scene-link switch, the phone address and marker port in the editor panel, and the approval prompt on the phone.</li>
+            </ul>
           </section>
           <section id="support">
             <h2>Support</h2>
             <p>Questions about Unreal Engine setup or this guide, or something that does not work after the connection checks? Write to us and we will help.</p>
             <div class="guide-support-card"><div><span>Email</span><a href="mailto:contact@techstory.org.uk?subject=Camera%20Motion%20Studio%20Unreal%20support">contact@techstory.org.uk</a></div><a class="button primary" href="mailto:contact@techstory.org.uk?subject=Camera%20Motion%20Studio%20Unreal%20support">Email support</a></div>
             <p><strong>It helps to include:</strong></p>
-            <ul class="guide-support-list"><li>Your Unreal Engine version</li><li>Whether you use built-in FreeD or the editor plugin, and the version of the phone app</li><li>What the <strong>Live Link</strong> window shows for the subject</li></ul>
+            <ul class="guide-support-list"><li>Your Unreal Engine version</li><li>The Camera Motion Studio version and, if installed, the Camera Motion Link plugin version</li><li>What the <strong>Live Link</strong> window and the plugin's <strong>Setup</strong> tab show</li></ul>
           </section>
         </article>
       </div>
