@@ -64,7 +64,7 @@
           <section id="lens">
             <h2>Lens and sensor size</h2>
             <p>Calibrate zoom, focus, and iris in the phone's <strong>Settings &gt; Lens</strong>. The device uses calibrated zoom as focal length and focus as distance; its focus angle drives MotionBuilder's depth-of-field cone when <strong>Use Depth of Field</strong> is enabled on the camera. Iris arrives as a separate f-number output for a relation constraint. Uncalibrated channels can instead be mapped with the device's <strong>Raw Range</strong> and <strong>Output Range</strong> properties.</p>
-            <p>With <strong>Apply Sensor Size</strong> on, the plugin also sets the bound camera's film back to the sensor size sent by the app. This keeps the field of view aligned with the phone's 3D view.</p>
+            <p>With <strong>Apply Sensor Size</strong> on, the plugin sets the bound camera&rsquo;s film back to the size chosen on the phone under <strong>Settings &gt; Lens &amp; encoders &gt; Sensor</strong>. This keeps the field of view aligned with the phone's 3D view.</p>
             <figure class="guide-figure guide-figure-native"><a href="../assets/guides/mobu_screenshot_properties.png" target="_blank" rel="noopener noreferrer" aria-label="Open screenshot at full size"><img src="../assets/guides/mobu_screenshot_properties.png" alt="MotionBuilder OSC Camera Tracker Device properties including lens values" loading="lazy"></a><figcaption>Older properties capture; current builds replace sign controls with the updated playback and reference-camera options described here.</figcaption></figure>
           </section>
           <section id="record">
@@ -75,9 +75,9 @@
           </section>
           <section id="remote">
             <h2>Run transport from the phone</h2>
-            <p>With Pro, the app's OSC buttons control <strong>play</strong>, <strong>stop</strong>, <strong>record</strong>, go to start or end, and step a frame. Under <strong>Settings &gt; OSC buttons</strong>, set their destination to the MotionBuilder workstation and their port to the device's UDP port, normally <code>4000</code>.</p>
+            <p>With Pro, the app's OSC buttons control <strong>play</strong>, <strong>stop</strong>, <strong>record</strong>, go to start or end, and step a frame. Under <strong>Settings &gt; Stream</strong>, set <strong>Target IP</strong> to the MotionBuilder workstation. With the OSC pose protocol, leave <strong>OSC port</strong> blank to use the device&rsquo;s pose port (normally <code>4000</code>), or set it to the device&rsquo;s UDP port. Edit button labels and commands under <strong>Settings &gt; OSC buttons</strong>.</p>
             <p>The device must be Online with <strong>Remote Control</strong> enabled. Buttons work independently of the camera protocol and while the pose stream is stopped. Repeated copies of a press are acted on once.</p>
-            <figure class="guide-figure guide-figure-phone"><a href="../assets/guides/mobu_phone_osc_buttons.png" target="_blank" rel="noopener noreferrer" aria-label="Open the phone OSC buttons screenshot at full size"><img src="../assets/guides/mobu_phone_osc_buttons.png" alt="Camera Motion Studio's OSC tab with Start, Step back, Play, Stop, Record and End buttons while streaming" loading="lazy"></a><figcaption>The phone's OSC tab: Start, Step back, Play, Stop, Record and End. Each press is sent to the MotionBuilder device.</figcaption></figure>
+            <figure class="guide-figure guide-figure-phone"><a href="../assets/guides/mobu_phone_osc_buttons.png" target="_blank" rel="noopener noreferrer" aria-label="Open the phone OSC buttons screenshot at full size"><img src="../assets/guides/mobu_phone_osc_buttons.png" alt="Camera Motion Studio's OSC tab with Start, Step back, Play, Stop, Record and End buttons while streaming" loading="lazy"></a><figcaption>Earlier OSC tab. The default remote recording button is now labelled <strong>Remote rec</strong>.</figcaption></figure>
           </section>
           <section id="markers">
             <h2>Send scene markers to the phone</h2>
