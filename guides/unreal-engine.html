@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Connect Camera Motion Studio to Unreal Engine | Tech Story</title>
-    <meta name="description" content="Set up Camera Motion Link for Unreal Engine 5. Drive a Cine Camera with Live Link FreeD, control Sequencer from your phone, and send scene markers back to the app.">
+    <meta name="description" content="Set up Camera Motion Link for Unreal Engine 5. Drive a Cine Camera with Live Link OpenTrackIO or FreeD, control Sequencer from your phone, and send scene markers back to the app.">
     <link rel="canonical" href="https://techstory.org.uk/guides/unreal-engine.html">
     <meta property="og:title" content="Connect Camera Motion Studio to Unreal Engine | Tech Story">
-    <meta property="og:description" content="Set up Camera Motion Link for Unreal Engine 5. Drive a Cine Camera with Live Link FreeD, control Sequencer from your phone, and send scene markers back to the app.">
+    <meta property="og:description" content="Set up Camera Motion Link for Unreal Engine 5. Drive a Cine Camera with Live Link OpenTrackIO or FreeD, control Sequencer from your phone, and send scene markers back to the app.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://techstory.org.uk/guides/unreal-engine.html">
     <link rel="icon" href="../assets/favicon.svg?v=3" type="image/svg+xml">
@@ -33,16 +33,16 @@
           <span class="guide-download-text"><strong>Camera Motion Link for Unreal Engine 5</strong><span>Editor plugin &middot; MIT licence</span></span>
           <span class="guide-download-cta">View on GitHub &rarr;</span>
         </a>
-        <div class="guide-meta"><span>Unreal Engine 5</span><span>Live Link FreeD</span><span>OSC commands</span><span>Scene markers</span></div>
+        <div class="guide-meta"><span>Unreal Engine 5</span><span>Live Link OpenTrackIO</span><span>Live Link FreeD</span><span>OSC commands</span><span>Scene markers</span></div>
       </section>
 
       <div class="guide-layout">
-        <aside class="guide-toc" aria-label="On this page"><strong>On this page</strong><a href="#paths">Before you start</a><a href="#plugin">Install the plugin</a><a href="#phone">Set up the phone</a><a href="#freed">Connect Live Link FreeD</a><a href="#opentrackio">OpenTrackIO</a><a href="#lens">Align lens data</a><a href="#buttons">Record and control Sequencer</a><a href="#markers">Scene markers</a><a href="#viewfinder">Return viewfinder</a><a href="#checks">Connection checks</a><a href="#support">Support</a></aside>
+        <aside class="guide-toc" aria-label="On this page"><strong>On this page</strong><a href="#paths">Before you start</a><a href="#plugin">Install the plugin</a><a href="#phone">Set up the phone</a><a href="#opentrackio">Connect Live Link OpenTrackIO</a><a href="#freed">Connect Live Link FreeD</a><a href="#lens">Align lens data</a><a href="#buttons">Record and control Sequencer</a><a href="#markers">Scene markers</a><a href="#viewfinder">Return viewfinder</a><a href="#checks">Connection checks</a><a href="#support">Support</a></aside>
         <article class="guide-article">
           <section id="paths">
             <h2>Before you start</h2>
             <p>Use the Unreal Engine 5 Editor and the Android version of Camera Motion Studio on the same local network. Camera Motion Link is a content-only editor plugin. It adds a dockable panel and requires no C++ build.</p>
-            <p>For camera tracking and lens data, use <a href="#freed">Live Link FreeD</a> or, in an Unreal build that provides its Live Link source, <a href="#opentrackio">OpenTrackIO</a>. The steps below use FreeD with the Camera Motion Link rig. Install Camera Motion Link to create the rig from the editor panel, receive OSC commands, and send scene markers to the phone.</p>
+            <p>For camera tracking and lens data, choose <a href="#opentrackio">Live Link OpenTrackIO</a> (Unreal Engine 5.6 or newer; Epic marks the plugin Beta) or <a href="#freed">Live Link FreeD</a>, which also works on older versions. OpenTrackIO carries the lens and sensor values as real numbers, so it needs none of the <a href="#lens">FreeD lens alignment</a>. Both feed the same Camera Motion Link rig. Install Camera Motion Link to create the rig from the editor panel, receive OSC commands, and send scene markers to the phone.</p>
           </section>
           <section id="plugin">
             <h2>Install Camera Motion Link</h2>
@@ -63,13 +63,28 @@
           </section>
           <section id="phone">
             <h2>Set up the phone</h2>
-            <p>In the Camera Motion Studio setup wizard, choose <strong>Unreal Engine</strong>. Enter the Unreal workstation's local network address and FreeD port. In the editor panel, <strong>Setup &gt; Copy Values</strong> copies the connection details for reference.</p>
+            <p>In the Camera Motion Studio setup wizard, choose <strong>Unreal Engine</strong>. Enter the Unreal workstation's local network address and the port of the source you chose. In the editor panel, <strong>Setup &gt; Copy Values</strong> copies the connection details for reference.</p>
             <ul>
-              <li><strong>Protocol and destination.</strong> Under <strong>Settings &gt; Stream</strong>, select <strong>FreeD</strong> and <strong>Unicast</strong>. Set <strong>Target IP</strong> to the workstation's local address.</li>
-              <li><strong>Port and Camera ID.</strong> Match the FreeD source's UDP port and the rig's Camera ID. The defaults are <code>40000</code> and <code>1</code>.</li>
+              <li><strong>Protocol and destination.</strong> Under <strong>Settings &gt; Stream</strong>, select <strong>OpenTrackIO</strong> or <strong>FreeD</strong> and <strong>Unicast</strong>. Set <strong>Target IP</strong> to the workstation's local address. For OpenTrackIO multicast, set <strong>Send mode</strong> to Multicast and use <code>239.135.1.&lt;Camera ID&gt;</code>.</li>
+              <li><strong>Port and Camera ID.</strong> Match the source's UDP port and the rig's Camera ID. The defaults are <code>55555</code> for OpenTrackIO, <code>40000</code> for FreeD, and Camera ID <code>1</code> (OpenTrackIO allows 1 to 200).</li>
               <li><strong>Axes and scale.</strong> Start with <strong>Default</strong> axis mapping and <strong>Space scale 1</strong>.</li>
             </ul>
             <p>See the <a href="app.html">Camera Motion Studio app guide</a> for tracking modes and phone controls.</p>
+          </section>
+          <section id="opentrackio">
+            <h2>Connect Live Link OpenTrackIO</h2>
+            <p>Camera Motion Studio sends pose, calibrated lens data, sensor size and timecode to <a href="https://dev.epicgames.com/documentation/unreal-engine/API/PluginIndex/LiveLinkOpenTrackIO" target="_blank" rel="noopener noreferrer">Unreal&rsquo;s Live Link OpenTrackIO plugin</a> (Unreal Engine 5.6 or newer, Beta). In <strong>Camera Motion Link &gt; Settings</strong>, set <strong>Live Link source</strong> to <strong>OpenTrackIO</strong> and choose <strong>Apply Settings</strong>. The panel then expects an OpenTrackIO source, and <strong>Setup &gt; Copy Values</strong> lists what to enter on the phone.</p>
+            <ol>
+              <li>Enable <strong>Live Link</strong>, <strong>Live Link Camera</strong> and <strong>Live Link OpenTrackIO</strong> under <strong>Edit &gt; Plugins</strong>, then restart the editor.</li>
+              <li>Under <strong>Window &gt; Virtual Production &gt; Live Link</strong>, choose <strong>+ Source &gt; OpenTrackIO Source</strong>. For <strong>Unicast</strong>, set <strong>Unicast Port</strong> to the port in the panel (default <code>55555</code>). For <strong>Multicast</strong>, set the group to <code>239.135.1.&lt;Camera ID&gt;</code>.</li>
+              <li>Set <strong>Subject Name</strong> to <code>Camera 1</code>, using your Camera ID. On <strong>Auto</strong> the subject takes another name and the rig does not follow it.</li>
+              <li>In <strong>Camera Motion Link &gt; Setup</strong>, choose <strong>Create Camera Rig</strong>, then tap <strong>Start Stream</strong> on the phone. Keep <strong>Default</strong> axis mapping.</li>
+            </ol>
+            <figure class="guide-figure">
+              <a href="../assets/guides/unreal-setup.png" target="_blank" rel="noopener noreferrer"><img src="../assets/guides/unreal-setup.png" alt="Camera Motion Link Setup tab with OpenTrackIO chosen, showing Live Link status, the camera rig, the OSC listener and phone stream settings" width="1013" height="533" loading="lazy"></a>
+              <figcaption>The Setup tab with OpenTrackIO chosen. It reads &ldquo;source needed&rdquo; until the source is added in Live Link; this example uses port 4000, and the default is 55555.</figcaption>
+            </figure>
+            <p>Lens values arrive as real focal length, focus distance and f-stop, so no encoder ranges are needed for this source. To restore the source when you open the project, save it from <strong>Live Link &gt; Presets</strong> and assign it under <strong>Project Settings &gt; Plugins &gt; Live Link &gt; Default Live Link Preset</strong>.</p>
           </section>
           <section id="freed">
             <h2>Connect Live Link FreeD</h2>
@@ -78,19 +93,9 @@
               <li>In <strong>Camera Motion Link &gt; Setup</strong>, choose <strong>Create Camera Rig</strong>. This creates an origin and a Cine Camera with a Live Link controller for the configured Camera ID. Move and rotate the origin to place the start of the shot, then save the level.</li>
               <li>Tap <strong>Start Stream</strong> on the phone. Check for the subject in the Live Link window, pilot the Cine Camera in the viewport, and move the phone to check the camera's response.</li>
             </ol>
-            <figure class="guide-figure">
-              <a href="../assets/guides/unreal-setup.png" target="_blank" rel="noopener noreferrer"><img src="../assets/guides/unreal-setup.png" alt="Camera Motion Link Setup tab showing Live Link status, Create Camera Rig, the OSC listener and phone stream settings" width="1020" height="530" loading="lazy"></a>
-              <figcaption>The Setup tab shows the FreeD source, camera rig and OSC listener. This example uses FreeD port 4000. The default is 40000.</figcaption>
-            </figure>
             <p>To restore the source when you open the project, save it from <strong>Live Link &gt; Presets</strong> and assign it under <strong>Project Settings &gt; Plugins &gt; Live Link &gt; Default Live Link Preset</strong>.</p>
-            <p><strong>Built-in FreeD setup.</strong> Enable <strong>Live Link</strong>, <strong>Live Link Camera</strong>, and <strong>Live Link FreeD</strong> under <strong>Edit &gt; Plugins</strong>. Add the FreeD source as above, then add a <strong>Live Link Controller</strong> component to a Cine Camera Actor and bind it to the FreeD subject, typically <strong>Camera 1</strong>.</p>
+            <p>In <strong>Camera Motion Link &gt; Settings</strong>, set <strong>Live Link source</strong> to <strong>FreeD</strong>. <strong>Built-in FreeD setup.</strong> Enable <strong>Live Link</strong>, <strong>Live Link Camera</strong>, and <strong>Live Link FreeD</strong> under <strong>Edit &gt; Plugins</strong>. Add the FreeD source as above, then add a <strong>Live Link Controller</strong> component to a Cine Camera Actor and bind it to the FreeD subject, typically <strong>Camera 1</strong>.</p>
             <p>Unreal receives the final camera movement from the app, including Scout / Fly offsets, rigs, effects, and aim. Verify translation and rotation before recording. Use <strong>Zero pose</strong> to align the starting pose and <strong>Fly home</strong> to return the fly/look offset to its base.</p>
-          </section>
-          <section id="opentrackio">
-            <h2>Connect with OpenTrackIO</h2>
-            <p>Android 1.5 can send pose, calibrated lens data, sensor size and timecode to <a href="https://dev.epicgames.com/documentation/unreal-engine/API/PluginIndex/LiveLinkOpenTrackIO" target="_blank" rel="noopener noreferrer">Unreal&rsquo;s Live Link OpenTrackIO plugin</a>. Enable Epic&rsquo;s plugin and add its source in Live Link. For a direct local connection, choose unicast and set a UDP listen port, such as <code>55555</code>.</p>
-            <p>On the phone, select <strong>OpenTrackIO</strong> and <strong>Unicast</strong> under <strong>Settings &gt; Stream</strong>. Enter the workstation&rsquo;s address and matching port, keep <strong>Default</strong> axis mapping, and choose a <strong>Camera ID</strong> from 1 to 200. Start the stream and bind the Cine Camera&rsquo;s Live Link controller to the arriving subject.</p>
-            <p>Use the OpenTrackIO source&rsquo;s lens settings for this connection. The FreeD encoder ranges below are for the FreeD source.</p>
           </section>
           <section id="lens">
             <h2>Align FreeD lens data</h2>
@@ -101,11 +106,11 @@
           </section>
           <section id="buttons">
             <h2>Record a take and run Sequencer</h2>
-            <p>The phone's <strong>OSC buttons</strong> are a Pro feature. Under <strong>Camera Motion Link &gt; Settings</strong>, set the <strong>OSC command port</strong> (default <code>8000</code>) and match it in the app. Check the listener under <strong>Setup</strong>. The OSC listener works independently of the FreeD pose stream.</p>
+            <p>The phone's <strong>OSC buttons</strong> are a Pro feature. Under <strong>Camera Motion Link &gt; Settings</strong>, set the <strong>OSC command port</strong> (default <code>8000</code>) and match it in the app. Check the listener under <strong>Setup</strong>. The OSC listener works independently of the OpenTrackIO or FreeD pose stream.</p>
             <p>Open a Level Sequence to use <strong>play</strong>, <strong>stop</strong>, <strong>go to start/end</strong>, or <strong>step forward/back</strong>. To record the tracked camera, enable Unreal's <strong>Take Recorder</strong> plugin, add the Cine Camera as a recording source, then send <strong>record</strong>. Send <strong>stop</strong> to end the take.</p>
             <figure class="guide-figure">
-              <a href="../assets/guides/unreal-settings.png" target="_blank" rel="noopener noreferrer"><img src="../assets/guides/unreal-settings.png" alt="Camera Motion Link Settings tab showing FreeD port, Camera ID, OSC command port and marker destination" width="1016" height="562" loading="lazy"></a>
-              <figcaption>Set the OSC port and marker destination in Settings. Open Diagnostics to check incoming commands.</figcaption>
+              <a href="../assets/guides/unreal-settings.png" target="_blank" rel="noopener noreferrer"><img src="../assets/guides/unreal-settings.png" alt="Camera Motion Link Settings tab showing the Live Link source choice, source UDP port, OpenTrackIO multicast, Camera ID, OSC command port and marker destination" width="1010" height="602" loading="lazy"></a>
+              <figcaption>Choose the Live Link source, set the OSC port and marker destination in Settings. Open Diagnostics to check incoming commands.</figcaption>
             </figure>
           </section>
           <section id="markers">
@@ -124,15 +129,15 @@
           </section>
           <section id="viewfinder">
             <h2>See Unreal's picture on the phone</h2>
-            <p>The return image is independent of FreeD tracking and OSC buttons. For Unreal Pixel Streaming, run its signalling server, enter the server address under <strong>Settings &gt; View / Preview Input</strong>, and choose the <strong>UE</strong> viewfinder mode. If the editor crashes with H264, try VP9 encoding on the Unreal side.</p>
+            <p>The return image is independent of the OpenTrackIO or FreeD tracking stream and the OSC buttons. For Unreal Pixel Streaming, run its signalling server, enter the server address under <strong>Settings &gt; View / Preview Input</strong>, and choose the <strong>UE</strong> viewfinder mode. If the editor crashes with H264, try VP9 encoding on the Unreal side.</p>
             <p>You can also capture Unreal in OBS Studio and send its output to the phone over WHIP or NDI. <a class="guide-all-link" href="obs-studio.html">Follow the OBS viewfinder guide &rarr;</a></p>
             <figure class="guide-figure guide-figure-phone"><a href="../assets/guides/10_ue_pixel_streaming.png" target="_blank" rel="noopener noreferrer" aria-label="Open screenshot at full size"><img src="../assets/guides/10_ue_pixel_streaming.png" alt="Earlier phone view showing an Unreal Pixel Streaming return image" loading="lazy"></a><figcaption>An Unreal return viewfinder from an earlier app build.</figcaption></figure>
           </section>
           <section id="checks">
             <h2>Connection checks</h2>
             <ul>
-              <li><strong>No Live Link subject.</strong> Check that the phone is streaming, that both devices share a network, and that the app's Target IP and FreeD port match the workstation and Live Link source. Check the UDP firewall rule.</li>
-              <li><strong>Subject appears but the camera does not move.</strong> Match the Camera ID in the app and plugin and choose <strong>Bind Camera Rig</strong> if the existing rig needs to use the new subject.</li>
+              <li><strong>No Live Link subject.</strong> Check that the phone is streaming, that both devices share a network, and that the app's Target IP and port match the workstation and Live Link source (OpenTrackIO <code>55555</code>, FreeD <code>40000</code> by default). Check the UDP firewall rule. For OpenTrackIO multicast, the phone's Send mode must be Multicast; if Wi-Fi drops multicast, use unicast.</li>
+              <li><strong>Subject appears but the camera does not move.</strong> Match the Camera ID in the app and plugin and choose <strong>Bind Camera Rig</strong> if the existing rig needs to use the new subject. For OpenTrackIO, check that the source's <strong>Subject Name</strong> is <code>Camera &lt;Camera ID&gt;</code>, not Auto.</li>
               <li><strong>Camera travel is too large or small.</strong> Restore <strong>Space scale 1</strong> and <strong>Default</strong> axis mapping.</li>
               <li><strong>Lens response differs from the phone.</strong> Check source encoder ranges, Cine Camera lens limits, and the UE focus remap or your Lens File curve.</li>
               <li><strong>Phone buttons do nothing.</strong> Check Pro access, the app's Camera ID, matching OSC ports, and the listener under <strong>Setup</strong>. Open <strong>Settings &gt; Diagnostics</strong> to check for incoming commands.</li>
