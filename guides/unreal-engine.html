@@ -41,6 +41,10 @@
         <article class="guide-article">
           <section id="paths">
             <h2>Before you start</h2>
+            <figure class="guide-figure">
+              <a href="../assets/guides/unreal-overview.png" target="_blank" rel="noopener noreferrer"><img src="../assets/guides/unreal-overview.png" alt="Camera Motion Link with an Unreal viewport, the OpenTrackIO source in Live Link and the phone app" width="1280" height="720" loading="lazy"></a>
+              <figcaption>The phone drives a Cine Camera in Unreal over Wi-Fi.</figcaption>
+            </figure>
             <p>Use the Unreal Engine 5 Editor and the Android version of Camera Motion Studio on the same local network. Camera Motion Link is a content-only editor plugin. It adds a dockable panel and requires no C++ build.</p>
             <p>For camera tracking and lens data, choose <a href="#opentrackio">Live Link OpenTrackIO</a> (Unreal Engine 5.6 or newer; Epic marks the plugin Beta) or <a href="#freed">Live Link FreeD</a>, which also works on older versions. OpenTrackIO carries the lens and sensor values as real numbers, so it needs none of the <a href="#lens">FreeD lens alignment</a>. Both feed the same Camera Motion Link rig. Install Camera Motion Link to create the rig from the editor panel, receive OSC commands, and send scene markers to the phone.</p>
           </section>
@@ -84,6 +88,10 @@
               <a href="../assets/guides/unreal-setup.png" target="_blank" rel="noopener noreferrer"><img src="../assets/guides/unreal-setup.png" alt="Camera Motion Link Setup tab with OpenTrackIO chosen, showing Live Link status, the camera rig, the OSC listener and phone stream settings" width="1013" height="533" loading="lazy"></a>
               <figcaption>The Setup tab with OpenTrackIO chosen. It reads &ldquo;source needed&rdquo; until the source is added in Live Link; this example uses port 4000, and the default is 55555.</figcaption>
             </figure>
+            <figure class="guide-figure">
+              <a href="../assets/guides/unreal-live-link-opentrackio.png" target="_blank" rel="noopener noreferrer"><img src="../assets/guides/unreal-live-link-opentrackio.png" alt="The Live Link window with an OpenTrackIO source and its Camera Motion Studio subject receiving, beside the Unreal viewport" width="1180" height="652" loading="lazy"></a>
+              <figcaption>A working OpenTrackIO source. This one was added with Subject Name on Auto, so it is named after the app. For the plugin&rsquo;s camera rig, set it to <code>Camera 1</code>.</figcaption>
+            </figure>
             <p>Lens values arrive as real focal length, focus distance and f-stop, so no encoder ranges are needed for this source. To restore the source when you open the project, save it from <strong>Live Link &gt; Presets</strong> and assign it under <strong>Project Settings &gt; Plugins &gt; Live Link &gt; Default Live Link Preset</strong>.</p>
           </section>
           <section id="freed">
@@ -126,12 +134,20 @@
             </figure>
             <p>Select a marker to set its shape, colour, anchor, or size. Leave the size fields blank to use actor bounds. Assign <strong>Focus</strong> to hold focus, <strong>Aim</strong> to turn toward a target, or <strong>Reference</strong> to move the camera with an actor. Each role can be assigned to one actor, and one actor can hold several roles. <strong>Send Roles to Phone</strong> reapplies the assignments from Unreal.</p>
             <p>You can send up to 16 markers. Marker positions are relative to the rig's <code>LiveTracker_Origin</code>. Save the level to keep marker edits, and check placement on the phone before recording.</p>
+            <p>On the phone, the actor appears on the <strong>Scene</strong> tab with its distance and the <strong>Focus</strong>, <strong>Aim</strong> and <strong>Ref</strong> roles. The <strong>Lens</strong> tab drives zoom, focus and iris.</p>
+            <figure class="guide-figure">
+              <a href="../assets/guides/unreal-phone-scene-lens.png" target="_blank" rel="noopener noreferrer"><img src="../assets/guides/unreal-phone-scene-lens.png" alt="The app&rsquo;s Scene tab listing an Unreal actor as a marker, and its Lens tab with zoom, focus and iris controls" width="984" height="967" loading="lazy"></a>
+              <figcaption>An Unreal actor on the Scene tab, and the Lens tab.</figcaption>
+            </figure>
           </section>
           <section id="viewfinder">
             <h2>See Unreal's picture on the phone</h2>
             <p>The return image is independent of the OpenTrackIO or FreeD tracking stream and the OSC buttons. For Unreal Pixel Streaming, run its signalling server, enter the server address under <strong>Settings &gt; View / Preview Input</strong>, and choose the <strong>UE</strong> viewfinder mode. If the editor crashes with H264, try VP9 encoding on the Unreal side.</p>
             <p>You can also capture Unreal in OBS Studio and send its output to the phone over WHIP or NDI. <a class="guide-all-link" href="obs-studio.html">Follow the OBS viewfinder guide &rarr;</a></p>
-            <figure class="guide-figure guide-figure-phone"><a href="../assets/guides/10_ue_pixel_streaming.png" target="_blank" rel="noopener noreferrer" aria-label="Open screenshot at full size"><img src="../assets/guides/10_ue_pixel_streaming.png" alt="Earlier phone view showing an Unreal Pixel Streaming return image" loading="lazy"></a><figcaption>An Unreal return viewfinder from an earlier app build.</figcaption></figure>
+            <figure class="guide-figure">
+              <a href="../assets/guides/unreal-phone-fly.png" target="_blank" rel="noopener noreferrer"><img src="../assets/guides/unreal-phone-fly.png" alt="The phone in Fly mode showing the Unreal picture returned by Pixel Streaming, with the live pose readout" width="1180" height="497" loading="lazy"></a>
+              <figcaption>The Unreal picture on the phone in Fly mode, with the live pose readout.</figcaption>
+            </figure>
           </section>
           <section id="checks">
             <h2>Connection checks</h2>
