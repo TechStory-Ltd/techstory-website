@@ -327,14 +327,15 @@
             <ul>
               <li><strong>CSV</strong> (free): pan, tilt, roll, position, lens. <em>Include raw IMU</em> (Pro) adds the untouched sensor columns.</li>
               <li><strong>FBX</strong> (Pro): the camera motion in centimetres with scene metadata, so it imports into MotionBuilder without a stray scale. Calibrated focal length, focus distance and aperture animate onto the camera automatically.</li>
+              <li><strong>USD</strong> (Pro, in app versions after 1.6): the same camera motion as FBX in a plain-text <code>.usda</code> file, Y-up and in metres, for software that opens Universal Scene Description. Calibrated focal length, focus distance and aperture are animated in the file. For Blender, see <a href="blender.html#usd-import">import a USD take</a>.</li>
               <li><strong>Roblox Json</strong> (Pro): a baked camera path for Roblox Studio. <em>Resample frame rate</em> drops frames to make the file smaller.</li>
             </ul>
             <p>Four settings under <strong>Settings &gt; Recording</strong> decide what an export contains:</p>
             <ul>
               <li><strong>Export as streamed</strong> (on by default): export the rig's or the look-at's motion instead of the raw phone motion. Takes recorded with neither export raw either way, and the CSV of such a take always carries the streamed motion as extra <code>rig_</code> columns.</li>
               <li><strong>Include effects when exporting</strong> (on by default): replays the take's effect log into the file. Off, the export is exactly what was recorded.</li>
-              <li><strong>Smooth export</strong> (Pro): runs a low-pass filter once over the whole take, separately for translation and rotation, before any effects. A blank cutoff leaves that channel unsmoothed; lower smooths harder.</li>
-              <li><strong>FBX position scale</strong> (default 1): leave it at 1, because the FBX already matches the stream. Changing it multiplies the exported position and focus distance again.</li>
+              <li><strong>Smooth export</strong>: filters the whole take once, separately for translation and rotation, before any effects. From app version 1.6, the <strong>Smooth filter</strong> is free, and Pro adds the <strong>Smart smooth filter</strong>, which adds no lag and keeps the peaks of a move. A blank cutoff leaves that channel unsmoothed; lower smooths harder.</li>
+              <li><strong>FBX position scale</strong> (default 1): leave it at 1, because the FBX already matches the stream. Changing it multiplies the exported position and focus distance again. It applies to USD exports too.</li>
             </ul>
             <figure class="guide-figure guide-figure-phone"><a href="../assets/guides/app_take_menu.png" target="_blank" rel="noopener noreferrer" aria-label="Open this screenshot at full size"><img src="../assets/guides/app_take_menu.png" alt="A take menu with Stream this take, Rename, Export CSV, Export FBX, Export Roblox Json and Delete" loading="lazy"></a><figcaption>Earlier take menu showing export options. In 1.5, the playback command is <strong>Play this take</strong>.</figcaption></figure>
             <figure class="guide-figure guide-figure-phone"><a href="../assets/guides/app_recording_settings.png" target="_blank" rel="noopener noreferrer" aria-label="Open this screenshot at full size"><img src="../assets/guides/app_recording_settings.png" alt="Recording settings with Include raw IMU, Include effects when exporting and Start/stop sounds" loading="lazy"></a><figcaption><strong>Settings &gt; Recording</strong>.</figcaption></figure>
@@ -366,7 +367,7 @@
               <tr><td>Live streaming</td><td>One machine, up to 30 Hz, sessions of up to 5 minutes</td><td>No time limit, up to 60 Hz, <strong>Also send to</strong> extra machines</td></tr>
               <tr><td>Camera rigs and motion smoothing</td><td>Raw pose</td><td>Smooth, Gimbal, Steadicam, Operator, Fly</td></tr>
               <tr><td>OSC buttons</td><td>No</td><td>Yes</td></tr>
-              <tr><td>Recording</td><td>Unlimited, CSV export</td><td>Unlimited, plus FBX, Roblox Json, Smooth export, raw IMU columns</td></tr>
+              <tr><td>Recording</td><td>Unlimited, CSV export, Smooth filter (from 1.6)</td><td>Unlimited, plus FBX, USD (after 1.6), Roblox Json, Smart smooth filter (from 1.6), raw IMU columns</td></tr>
               <tr><td>Take playback</td><td>No</td><td>Play locally, scrub, adjust speed, stream, or record a new pass</td></tr>
               <tr><td>Raw IMU stream</td><td>No</td><td>OSC <code>/livetracker/imu</code></td></tr>
               <tr><td>ARCore at 60 fps</td><td>No</td><td>On phones that offer it</td></tr>

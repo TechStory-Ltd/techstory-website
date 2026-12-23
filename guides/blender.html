@@ -76,6 +76,13 @@
             <div class="guide-note"><strong>For a take independent of Wi-Fi</strong><p>Record locally on the phone and export afterwards. This avoids missing live network packets. The Blender add-on's live recording is useful for immediate editing in the scene, while phone-side recording preserves the source take.</p></div>
             <p>With Camera Motion Link <strong>1.1.0 or later</strong>, each recorded take gets its own Blender action. Earlier takes stay in the file. Use the <strong>Takes</strong> list under <strong>Recording</strong> to select which take is applied to the camera. Stop the receiver before reviewing the animation so live motion does not override it.</p>
             <p>For FBX, calibrate the lens before recording and use the take's available <strong>As streamed</strong> export options to preserve the operated rig/look-at result. Effects and smoothing options can change the exported movement. For a metre-scale Blender scene, use <strong>Metric, Unit Scale 1</strong>, leave the app's Space scale, add-on Position scale and FBX Position scale at <strong>1</strong>, and import the FBX at <strong>Scale 1</strong>. Current FBX exports store centimetre coordinates with matching unit metadata; Blender converts them on import. If you previously used a compensating FBX scale, re-export the take with the updated app and remove that override. FBX export requires Pro and an app build with FBX export available.</p>
+            <h3 id="usd-import">Import a USD take</h3>
+            <p>App versions after 1.6 can also export a take as <strong>USD</strong> (<code>.usda</code>, Pro). Use FBX when you need the animated lens in Blender. To import the USD file in Blender 4.2:</p>
+            <ol>
+              <li>Set the scene frame rate to <strong>30 fps</strong> under <strong>Output Properties &gt; Format</strong>. The importer keeps the scene's own rate, so at another rate the take plays at the wrong speed.</li>
+              <li>Choose <strong>File &gt; Import &gt; Universal Scene Description</strong> and leave <strong>Scale</strong> at <strong>1</strong>. The file is in metres, like a scene at <strong>Unit Scale 1</strong>.</li>
+              <li>Set the lens by hand. Blender 4.2 imports the camera's movement, but keeps the focal length and focus distance at one fixed value.</li>
+            </ol>
           </section>
           <section id="buttons">
             <h2>Run the timeline from the phone</h2>
