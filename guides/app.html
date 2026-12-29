@@ -10,7 +10,7 @@
     <meta property="og:description" content="A guide to the modes, options and features of Camera Motion Studio: tracking, Scout / Fly, camera rigs, lens control, markers, viewfinders, recording and what Lite and Pro include.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://techstory.org.uk/guides/app.html">
-    <link rel="icon" href="../assets/favicon.svg?v=3" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon.svg?v=4" type="image/svg+xml">
     <link rel="stylesheet" href="../styles.css?v=20261013-1">
     <link rel="stylesheet" href="../camera-motion-studio-guides.css?v=20261102-1">
     <script defer src="https://cloud.umami.is/script.js" data-website-id="ec5e2d08-628c-432d-8cef-2c6aece4af92" data-domains="techstory.org.uk"></script>
@@ -22,7 +22,7 @@
       Every setting name, default and limit below was taken from the app's own text and code on 2026-11-07: recheck before publishing.
     -->
     <header class="site-header" data-header>
-      <a class="brand" href="/" aria-label="Tech Story home"><span class="brand-mark" aria-hidden="true"><img src="../assets/techstory-mark.svg?v=3" alt=""></span><span>Tech Story</span></a>
+      <a class="brand" href="/" aria-label="Tech Story home"><span class="brand-mark" aria-hidden="true"><img src="../assets/techstory-mark.svg?v=4" alt=""></span><span>Tech Story</span></a>
       <nav class="nav" aria-label="Primary navigation"><a href="../products.html" aria-current="page">Products</a><a href="/#services">Services</a><a href="/#workflows">Workflows</a><a href="/#clients">Clients</a><a href="/#contact">Contact</a></nav>
       <a class="header-action" href="https://play.google.com/store/apps/details?id=com.techstory.livetracker" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
     </header>
@@ -51,7 +51,7 @@
               <li><strong>5 &middot; Bottom row:</strong> <strong>Start stream</strong> (it turns green and reads <strong>Stop stream</strong> while sending), the round <strong>Record</strong> button, which becomes a stop square while a take is running, and <strong>Takes</strong>, which opens Recordings.</li>
             </ul>
             <p>On a tablet in landscape, the tools stack in one scroll area beside the viewfinder.</p>
-            <figure class="guide-figure guide-figure-phone"><a href="../assets/guides/app_hud_streaming.png" target="_blank" rel="noopener noreferrer" aria-label="Open this screenshot at full size"><img src="../assets/guides/app_hud_streaming.png" alt="The main screen while streaming, with numbered markers on the header, status strip, viewfinder, tabs and bottom row" loading="lazy"></a><figcaption>Earlier screen layout with the same main controls. In 1.5, <strong>Takes</strong> is also in the bottom row.</figcaption></figure>
+            <figure class="guide-figure guide-figure-phone"><a href="../assets/guides/app_hud_streaming.png" target="_blank" rel="noopener noreferrer" aria-label="Open this screenshot at full size"><img src="../assets/guides/app_hud_streaming.png" alt="The main screen while streaming, with numbered markers on the header, status strip, viewfinder, tabs and bottom row" loading="lazy"></a><figcaption>Earlier screen layout with the same main controls. <strong>Takes</strong> is now also in the bottom row.</figcaption></figure>
           </section>
 
           <section id="wizard">
@@ -317,8 +317,8 @@
               <li>Choose <strong>Stream playback</strong> to send the take to a receiver. Use the Record control during playback to save a separate pass from the current playhead with any effects you add. Set the speed before recording the pass.</li>
               <li>Tap <strong>Exit</strong> to return to live tracking.</li>
             </ol>
-            <figure class="guide-figure guide-figure-phone"><a href="../assets/guides/app_recordings.png" target="_blank" rel="noopener noreferrer" aria-label="Open this screenshot at full size"><img src="../assets/guides/app_recordings.png" alt="The Recordings list with four takes, a star on each, and Export all buttons" loading="lazy"></a><figcaption>Earlier Recordings list. In 1.5, a green Play button also appears next to each take.</figcaption></figure>
-            <figure class="guide-figure guide-figure-phone"><a href="../assets/guides/app_playback.png" target="_blank" rel="noopener noreferrer" aria-label="Open this screenshot at full size"><img src="../assets/guides/app_playback.png" alt="The status strip reading Playback with the take name, As streamed and Exit" loading="lazy"></a><figcaption>Earlier playback screen. In 1.5, transport, speed and motion selection are in the Playback tab.</figcaption></figure>
+            <figure class="guide-figure guide-figure-phone"><a href="../assets/guides/app_recordings.png" target="_blank" rel="noopener noreferrer" aria-label="Open this screenshot at full size"><img src="../assets/guides/app_recordings.png" alt="The Recordings list with four takes, a star on each, and Export all buttons" loading="lazy"></a><figcaption>Earlier Recordings list. A green Play button now also appears next to each take.</figcaption></figure>
+            <figure class="guide-figure guide-figure-phone"><a href="../assets/guides/app_playback.png" target="_blank" rel="noopener noreferrer" aria-label="Open this screenshot at full size"><img src="../assets/guides/app_playback.png" alt="The status strip reading Playback with the take name, As streamed and Exit" loading="lazy"></a><figcaption>Earlier playback screen. Transport, speed and motion selection are now in the Playback tab.</figcaption></figure>
           </section>
 
           <section id="export">
@@ -327,17 +327,17 @@
             <ul>
               <li><strong>CSV</strong> (free): pan, tilt, roll, position, lens. <em>Include raw IMU</em> (Pro) adds the untouched sensor columns.</li>
               <li><strong>FBX</strong> (Pro): the camera motion in centimetres with scene metadata, so it imports into MotionBuilder without a stray scale. Calibrated focal length, focus distance and aperture animate onto the camera automatically.</li>
-              <li><strong>USD</strong> (Pro, in app versions after 1.6): the same camera motion as FBX in a plain-text <code>.usda</code> file, Y-up and in metres, for software that opens Universal Scene Description. Calibrated focal length, focus distance and aperture are animated in the file. For Blender, see <a href="blender.html#usd-import">import a USD take</a>.</li>
+              <li><strong>USD</strong> (Pro): the same camera motion as FBX in a plain-text <code>.usda</code> file, Y-up and in metres, for software that opens Universal Scene Description. Calibrated focal length, focus distance and aperture are animated in the file. For Blender, see <a href="blender.html#usd-import">import a USD take</a>.</li>
               <li><strong>Roblox Json</strong> (Pro): a baked camera path for Roblox Studio. <em>Resample frame rate</em> drops frames to make the file smaller.</li>
             </ul>
             <p>Four settings under <strong>Settings &gt; Recording</strong> decide what an export contains:</p>
             <ul>
               <li><strong>Export as streamed</strong> (on by default): export the rig's or the look-at's motion instead of the raw phone motion. Takes recorded with neither export raw either way, and the CSV of such a take always carries the streamed motion as extra <code>rig_</code> columns.</li>
               <li><strong>Include effects when exporting</strong> (on by default): replays the take's effect log into the file. Off, the export is exactly what was recorded.</li>
-              <li><strong>Smooth export</strong>: filters the whole take once, separately for translation and rotation, before any effects. From app version 1.6, the <strong>Smooth filter</strong> is free, and Pro adds the <strong>Smart smooth filter</strong>, which adds no lag and keeps the peaks of a move. A blank cutoff leaves that channel unsmoothed; lower smooths harder.</li>
+              <li><strong>Smooth export</strong>: filters the whole take once, separately for translation and rotation, before any effects. The <strong>Smooth filter</strong> is free, and Pro adds the <strong>Smart smooth filter</strong>, which adds no lag and keeps the peaks of a move. The cutoffs start at values that suit the chosen filter; lower smooths harder.</li>
               <li><strong>FBX position scale</strong> (default 1): leave it at 1, because the FBX already matches the stream. Changing it multiplies the exported position and focus distance again. It applies to USD exports too.</li>
             </ul>
-            <figure class="guide-figure guide-figure-phone"><a href="../assets/guides/app_take_menu.png" target="_blank" rel="noopener noreferrer" aria-label="Open this screenshot at full size"><img src="../assets/guides/app_take_menu.png" alt="A take menu with Stream this take, Rename, Export CSV, Export FBX, Export Roblox Json and Delete" loading="lazy"></a><figcaption>Earlier take menu showing export options. In 1.5, the playback command is <strong>Play this take</strong>.</figcaption></figure>
+            <figure class="guide-figure guide-figure-phone"><a href="../assets/guides/app_take_menu.png" target="_blank" rel="noopener noreferrer" aria-label="Open this screenshot at full size"><img src="../assets/guides/app_take_menu.png" alt="A take menu with Stream this take, Rename, Export CSV, Export FBX, Export Roblox Json and Delete" loading="lazy"></a><figcaption>Earlier take menu showing export options. The menu now also has <strong>Export USD</strong>, and the playback command is <strong>Play this take</strong>.</figcaption></figure>
             <figure class="guide-figure guide-figure-phone"><a href="../assets/guides/app_recording_settings.png" target="_blank" rel="noopener noreferrer" aria-label="Open this screenshot at full size"><img src="../assets/guides/app_recording_settings.png" alt="Recording settings with Include raw IMU, Include effects when exporting and Start/stop sounds" loading="lazy"></a><figcaption><strong>Settings &gt; Recording</strong>.</figcaption></figure>
             <figure class="guide-figure guide-figure-phone"><a href="../assets/guides/app_export_settings.png" target="_blank" rel="noopener noreferrer" aria-label="Open this screenshot at full size"><img src="../assets/guides/app_export_settings.png" alt="Export settings with Resample frame rate for Roblox Json and the Export as streamed switch" loading="lazy"></a><figcaption>Export as streamed, and the Roblox Json frame rate.</figcaption></figure>
           </section>
@@ -367,7 +367,7 @@
               <tr><td>Live streaming</td><td>One machine, up to 30 Hz, sessions of up to 5 minutes</td><td>No time limit, up to 60 Hz, <strong>Also send to</strong> extra machines</td></tr>
               <tr><td>Camera rigs and motion smoothing</td><td>Raw pose</td><td>Smooth, Gimbal, Steadicam, Operator, Fly</td></tr>
               <tr><td>OSC buttons</td><td>No</td><td>Yes</td></tr>
-              <tr><td>Recording</td><td>Unlimited, CSV export, Smooth filter (from 1.6)</td><td>Unlimited, plus FBX, USD (after 1.6), Roblox Json, Smart smooth filter (from 1.6), raw IMU columns</td></tr>
+              <tr><td>Recording</td><td>Unlimited, CSV export, Smooth filter</td><td>Unlimited, plus FBX, USD, Roblox Json, Smart smooth filter, raw IMU columns</td></tr>
               <tr><td>Take playback</td><td>No</td><td>Play locally, scrub, adjust speed, stream, or record a new pass</td></tr>
               <tr><td>Raw IMU stream</td><td>No</td><td>OSC <code>/livetracker/imu</code></td></tr>
               <tr><td>ARCore at 60 fps</td><td>No</td><td>On phones that offer it</td></tr>

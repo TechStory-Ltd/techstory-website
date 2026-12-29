@@ -10,14 +10,14 @@
     <meta property="og:description" content="Drive a Blender camera from your phone, record timed keyframes, control the timeline, and try scene markers with Camera Motion Studio.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://techstory.org.uk/guides/blender.html">
-    <link rel="icon" href="../assets/favicon.svg?v=3" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon.svg?v=4" type="image/svg+xml">
     <link rel="stylesheet" href="../styles.css?v=20261121-2">
     <link rel="stylesheet" href="../camera-motion-studio-guides.css?v=20261109-1">
     <script defer src="https://cloud.umami.is/script.js" data-website-id="ec5e2d08-628c-432d-8cef-2c6aece4af92" data-domains="techstory.org.uk"></script>
   </head>
   <body>
     <header class="site-header" data-header>
-      <a class="brand" href="/" aria-label="Tech Story home"><span class="brand-mark" aria-hidden="true"><img src="../assets/techstory-mark.svg?v=3" alt=""></span><span>Tech Story</span></a>
+      <a class="brand" href="/" aria-label="Tech Story home"><span class="brand-mark" aria-hidden="true"><img src="../assets/techstory-mark.svg?v=4" alt=""></span><span>Tech Story</span></a>
       <nav class="nav" aria-label="Primary navigation"><a href="../products.html" aria-current="page">Products</a><a href="/#services">Services</a><a href="/#workflows">Workflows</a><a href="/#clients">Clients</a><a href="/#contact">Contact</a></nav>
       <a class="header-action" href="https://play.google.com/store/apps/details?id=com.techstory.livetracker" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
     </header>
@@ -77,7 +77,7 @@
             <p>With Camera Motion Link <strong>1.1.0 or later</strong>, each recorded take gets its own Blender action. Earlier takes stay in the file. Use the <strong>Takes</strong> list under <strong>Recording</strong> to select which take is applied to the camera. Stop the receiver before reviewing the animation so live motion does not override it.</p>
             <p>For FBX, calibrate the lens before recording and use the take's available <strong>As streamed</strong> export options to preserve the operated rig/look-at result. Effects and smoothing options can change the exported movement. For a metre-scale Blender scene, use <strong>Metric, Unit Scale 1</strong>, leave the app's Space scale, add-on Position scale and FBX Position scale at <strong>1</strong>, and import the FBX at <strong>Scale 1</strong>. Current FBX exports store centimetre coordinates with matching unit metadata; Blender converts them on import. If you previously used a compensating FBX scale, re-export the take with the updated app and remove that override. FBX export requires Pro and an app build with FBX export available.</p>
             <h3 id="usd-import">Import a USD take</h3>
-            <p>App versions after 1.6 can also export a take as <strong>USD</strong> (<code>.usda</code>, Pro). Use FBX when you need the animated lens in Blender. To import the USD file in Blender 4.2:</p>
+            <p>Pro can also export a take as <strong>USD</strong> (<code>.usda</code>). Use FBX when you need the animated lens in Blender. To import the USD file in Blender 4.2:</p>
             <ol>
               <li>Set the scene frame rate to <strong>30 fps</strong> under <strong>Output Properties &gt; Format</strong>. The importer keeps the scene's own rate, so at another rate the take plays at the wrong speed.</li>
               <li>Choose <strong>File &gt; Import &gt; Universal Scene Description</strong> and leave <strong>Scale</strong> at <strong>1</strong>. The file is in metres, like a scene at <strong>Unit Scale 1</strong>.</li>
